@@ -16,11 +16,10 @@ export function Projects() {
       <section className="inner-hero inner-hero--projects">
         <div className="shell project-hero-grid">
           <div>
-            <span className="eyebrow">Selected work</span>
-            <h1>Systems shaped by<br /><em>real constraints.</em></h1>
+            <h1>Enterprise <em>case studies</em></h1>
             <p>
-              Four anonymized case studies from enterprise work in data architecture, automation,
-              search, and compliance. Each one begins with the problem and ends with an outcome.
+              Selected projects in data migration, reporting, AML screening, customer due diligence,
+              and applied AI for learning and customer experience.
             </p>
             <Link className="button button--primary" to="/contact">
               Discuss a similar challenge <ArrowRight size={17} />
@@ -32,7 +31,6 @@ export function Projects() {
             <span className="project-hero-cube project-hero-cube--three" />
             <span className="project-hero-track project-hero-track--one" />
             <span className="project-hero-track project-hero-track--two" />
-            <strong>01 → 04</strong>
           </div>
         </div>
       </section>
@@ -40,9 +38,8 @@ export function Projects() {
       <section className="section section--ink section--projects">
         <div className="shell">
           <SectionIntro
-            eyebrow="Case study index"
-            title={<>Problem → system → <em>impact</em></>}
-            copy="Open any case study for the challenge, engineering approach, outcome, and technology profile."
+            eyebrow="Selected work"
+            title={<>Project <em>details</em></>}
             align="split"
           />
           <div className="projects-grid">

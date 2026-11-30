@@ -6,28 +6,34 @@ export type Metric = {
 
 export type Project = {
   id: string
-  index: string
   title: string
   category: string
   summary: string
   challenge: string
   approach: string
   outcome: string
-  metric: string
-  metricLabel: string
+  metric?: Metric
   stack: string[]
-  accent: 'archive' | 'search' | 'automation' | 'compliance'
+  accent: 'archive' | 'search' | 'automation' | 'compliance' | 'learning' | 'customer-experience'
 }
 
 export const profile = {
   name: 'Deependra Singh',
   role: 'Senior Software Engineer',
+  specialization: 'Java, Python, and applied AI/ML',
   location: 'Delhi NCR, India',
   email: 'dschinku@gmail.com',
   phone: '+91 9667309540',
-  linkedin: 'https://linkedin.com/in/deependra-singh-192b36239',
+  linkedin: 'https://www.linkedin.com/in/deependra-singh-192b36239',
   github: 'https://github.com/er-deepdev',
-  resume: '/Deependra_Singh_Resume.pdf',
+  resume: `${import.meta.env.BASE_URL}Deependra_Singh_Resume.pdf`,
+}
+
+export const education = {
+  degree: 'Bachelor of Technology in Computer Science and Engineering',
+  institution: 'Accurate Institute of Management and Technology',
+  location: 'Greater Noida',
+  period: 'July 2019 – July 2023',
 }
 
 export const navItems = [
@@ -40,27 +46,39 @@ export const navItems = [
   { label: 'Contact', to: '/contact' },
 ]
 
-export const metrics: Metric[] = [
-  {
+const measuredOutcomes = {
+  archival: {
     value: '30%',
-    label: 'faster queries',
-    detail: 'Through data separation, query tuning, and indexing.',
+    label: 'better query performance',
+    detail: 'After separating active and historical supply-chain data.',
   },
-  {
+  matching: {
     value: '35%',
-    label: 'lower match latency',
-    detail: 'Apache Solr optimization for compliance screening.',
+    label: 'lower matching latency',
+    detail: 'For AML name screening after Apache Solr tuning.',
   },
-  {
+  screening: {
     value: '1–10M',
-    label: 'records processed',
-    detail: 'High-volume batch and delta workflows in UAT and production.',
+    label: 'records per screening dataset',
+    detail: 'Approximate scale for batch and delta workflows in UAT and production.',
   },
-  {
+  reporting: {
     value: '25%',
-    label: 'faster reporting',
-    detail: 'Optimized report processing and refresh workloads.',
+    label: 'less report processing and refresh time',
+    detail: 'After optimizing Tableau, Power BI, and database workloads.',
   },
+  dueDiligence: {
+    value: '20%',
+    label: 'less CDD computation time',
+    detail: 'Using Redis caching and SQL tuning for customer due diligence.',
+  },
+} satisfies Record<string, Metric>
+
+export const metrics = [
+  measuredOutcomes.archival,
+  measuredOutcomes.matching,
+  measuredOutcomes.screening,
+  measuredOutcomes.reporting,
 ]
 
 export const focusAreas = [
@@ -68,292 +86,213 @@ export const focusAreas = [
     number: '01',
     title: 'System architecture',
     description:
-      'Translate business constraints into resilient services, workflows, and data boundaries.',
+      'Translate functional specifications into technical specifications, high-level designs, and low-level designs.',
   },
   {
     number: '02',
     title: 'Performance engineering',
     description:
-      'Find the real bottleneck across code, databases, search, caching, and concurrency.',
+      'Tune SQL and search, use caching where it helps, and parallelize high-volume processing in Java.',
   },
   {
     number: '03',
-    title: 'Enterprise delivery',
+    title: 'Applied AI/ML',
     description:
-      'Own features across backend, frontend, reporting, deployment, UAT, and production support.',
+      'Train and evaluate Python matching models and integrate AI into screening, learning, and customer support workflows.',
   },
   {
     number: '04',
-    title: 'Technical leadership',
+    title: 'Engineering delivery',
     description:
-      'Turn requirements into HLD and LLD, sequence work, and keep releases moving with clarity.',
+      'Prioritize engineering tasks, track releases, and support testing, deployment, and production troubleshooting.',
   },
 ]
 
 export const projects: Project[] = [
   {
     id: 'historical-data-architecture',
-    index: '01',
     title: 'Historical data migration and archival architecture',
     category: 'Data architecture',
     summary:
-      'Separated active and historical datasets to keep planning workloads fast while preserving reliable access to archived data.',
+      'Separated active and historical data for enterprise supply-chain planning.',
     challenge:
-      'Growing historical data was increasing query cost and putting pressure on operational workloads.',
+      'Keep active planning queries performant as historical datasets grow.',
     approach:
-      'Designed dedicated historical structures, migration flows, Flyway-managed changes, and a retrieval strategy supported by tuned SQL, views, functions, and indexes.',
+      'Designed the archival and migration structure, managed schema changes with Flyway, and used Python with pandas and NumPy to validate and reconcile data. Tuned SQL and indexes in SQL Server and PostgreSQL.',
     outcome:
-      'Improved query performance and created a more scalable foundation for long-term data growth.',
-    metric: '30%',
-    metricLabel: 'faster queries',
-    stack: ['Java', 'Spring Boot', 'SQL Server', 'PostgreSQL', 'Flyway'],
+      'Improved query performance by 30% after separating current and historical datasets.',
+    metric: measuredOutcomes.archival,
+    stack: ['SQL Server', 'PostgreSQL', 'Flyway', 'Python', 'pandas', 'NumPy'],
     accent: 'archive',
   },
   {
     id: 'aml-screening-engine',
-    index: '02',
     title: 'High-volume AML name-screening engine',
     category: 'Search and AI',
     summary:
-      'Built real-time, batch, and delta screening workflows with fuzzy search and AI-assisted re-ranking for regulated data.',
+      'Built name-screening workflows that combined Apache Solr search, Python re-ranking models, and rule-based matching.',
     challenge:
-      'Screen millions of records with low latency while improving match quality and controlling false positives.',
+      'Screen datasets of roughly 1–10 million records while improving match accuracy and performance.',
     approach:
-      'Combined Apache Solr tuning, multithreaded Java processing, rule-based matching, and AI/ML re-ranking across scalable services.',
+      'Trained, tuned, and evaluated Python re-ranking and matching models with scikit-learn. Built a Spring Boot gRPC integration that called the Python model service and combined model scores with rules. Used Java ExecutorService for batch and delta screening.',
     outcome:
-      'Reduced matching latency while supporting datasets of approximately one to ten million records in UAT and production.',
-    metric: '35%',
-    metricLabel: 'lower latency',
-    stack: ['Java', 'Spring Boot', 'Apache Solr', 'Redis', 'AI/ML'],
+      'Apache Solr tuning lowered matching latency by 35%. Multithreaded batch and delta workflows cut processing time by 30% on screening datasets of roughly 1–10 million records in UAT and production.',
+    metric: measuredOutcomes.matching,
+    stack: ['Java', 'Python', 'Apache Solr', 'gRPC', 'Spring Boot', 'scikit-learn'],
     accent: 'search',
   },
   {
     id: 'reporting-automation',
-    index: '03',
     title: 'Reporting workflow automation',
     category: 'Automation',
     summary:
-      'Automated report calculation and generation with webhook status updates, validation, and workflow visibility.',
+      'Automated report calculations and generation with validation and webhook status updates.',
     challenge:
-      'Manual reporting processes created delays, inconsistent status visibility, and costly refresh workloads.',
+      'Automate report generation, surface job status, and reduce processing and refresh times.',
     approach:
-      'Built scheduled backend jobs, webhook notifications, validation steps, and optimized the underlying reporting database processes.',
+      'Built backend jobs with validation and webhook notifications for real-time status updates. Optimized Tableau and Power BI reporting and the database processes behind it.',
     outcome:
-      'Reduced report processing and refresh time while giving stakeholders clearer real-time feedback.',
-    metric: '25%',
-    metricLabel: 'faster reporting',
+      'Reduced report processing and refresh time by 25% through reporting and database optimization. Webhooks exposed report job status as work progressed.',
+    metric: measuredOutcomes.reporting,
     stack: ['Java', 'Spring Boot', 'Webhooks', 'Tableau', 'Power BI'],
     accent: 'automation',
   },
   {
     id: 'compliance-workflow',
-    index: '04',
-    title: 'CDD and compliance investigation workflow',
+    title: 'Customer due diligence and AML case management',
     category: 'Compliance systems',
     summary:
-      'Delivered due-diligence, risk-profiling, investigation, STR, and SAR workflows for enterprise compliance teams.',
+      'Built customer due diligence, customer risk profiling, and suspicious transaction and activity reporting workflows.',
     challenge:
-      'Model complex regulatory processes without losing auditability, performance, or operator clarity.',
+      'Support due diligence calculations and risk profiling alongside AML case management.',
     approach:
-      'Created service orchestration, case-management flows, Redis-assisted calculations, SQL tuning, and event-driven integrations.',
+      'Implemented case management with suspicious transaction report (STR) and suspicious activity report (SAR) workflows. Optimized customer due diligence calculations with Redis caching and SQL tuning.',
     outcome:
-      'Improved calculation performance and established a clearer, traceable workflow for compliance investigations.',
-    metric: '20%',
-    metricLabel: 'faster CDD',
-    stack: ['Microservices', 'Kafka', 'RabbitMQ', 'Redis', 'SQL'],
+      'Reduced customer due diligence computation time by 20%.',
+    metric: measuredOutcomes.dueDiligence,
+    stack: ['Redis', 'SQL'],
     accent: 'compliance',
+  },
+  {
+    id: 'ai-learning-assistant',
+    title: 'AI support and soft-skills training',
+    category: 'Learning platforms',
+    summary:
+      'Built an AI support chatbot and integrated models for soft-skills training on a learning platform.',
+    challenge:
+      'Add AI-assisted support and soft-skills training to the learning platform.',
+    approach:
+      'Built a support chatbot for learner questions and integrated AI/ML models into soft-skills training workflows.',
+    outcome:
+      'Delivered chatbot support and AI-assisted soft-skills training within the platform.',
+    stack: ['AI chatbots', 'Model integration'],
+    accent: 'learning',
+  },
+  {
+    id: 'customer-experience-automation',
+    title: 'Intent classification and automated replies',
+    category: 'Customer experience',
+    summary:
+      'Integrated social-media APIs with AI models to classify message intent and generate replies.',
+    challenge:
+      'Handle incoming messages from external social channels within a customer-experience platform.',
+    approach:
+      'Integrated external social-media APIs and used prompt engineering with AI/ML models for intent classification and reply generation.',
+    outcome:
+      'The platform could classify incoming message intent and generate automated replies.',
+    stack: ['Social-media APIs', 'Prompt engineering', 'Intent classification'],
+    accent: 'customer-experience',
   },
 ]
 
-export const experiences = [
-  {
-    company: 'SCA Technologies',
-    role: 'Senior Software Engineer',
-    location: 'Gurugram, Haryana',
-    period: 'May 2026 – Present',
-    current: true,
-    summary:
-      'Building enterprise supply-chain planning applications across backend, frontend, database, and reporting layers.',
-    highlights: [
-      'Translated business requirements into technical designs and full-stack workflows.',
-      'Designed the historical data migration and archival architecture that improved query performance by 30%.',
-      'Re-engineered SQL workloads and managed database upgrades and migrations with Flyway.',
-      'Built automated reporting jobs with validation and webhook-based status updates.',
-      'Reduced report processing and refresh time by 25% across Tableau and Power BI workloads.',
-      'Supported controlled releases, UAT, RCA, and production performance troubleshooting.',
-    ],
-    stack: [
-      'Java',
-      'Spring Boot',
-      'Ember.js',
-      'SQL Server',
-      'PostgreSQL',
-      'Flyway',
-      'Redis',
-      'Apache Spark',
-      'Jenkins',
-    ],
-  },
-  {
-    company: 'Mente Consultancies',
-    role: 'Software Engineer',
-    location: 'New Delhi',
-    period: 'August 2024 – April 2026',
-    current: false,
-    summary:
-      'Designed compliance, AML, AI integration, and customer-experience systems for high-volume enterprise use cases.',
-    highlights: [
-      'Built name screening, sanctions screening, CDD, CRP, STR, and SAR workflows.',
-      'Integrated AI/ML-based re-ranking with rule-based matching to improve screening quality.',
-      'Processed approximately one to ten million records with multithreaded batch and delta workflows, reducing processing time by 30%.',
-      'Cut Apache Solr matching latency by 35% and improved CDD calculation time by 20%.',
-      'Implemented Kafka and RabbitMQ workflows plus services using Spring MVC, Security, JPA, Hibernate, jOOQ, and Node.js.',
-      'Coordinated tasks and releases, and supported Linux deployments, RCA, and production debugging.',
-    ],
-    stack: [
-      'Java',
-      'Spring Boot',
-      'Microservices',
-      'Angular',
-      'React',
-      'Apache Solr',
-      'Kafka',
-      'RabbitMQ',
-      'Redis',
-    ],
-  },
-]
+const scaExperience = {
+  company: 'SCA Technologies',
+  role: 'Senior Software Engineer',
+  location: 'Gurugram, Haryana',
+  period: 'May 2026 – October 2026',
+  summary:
+    'Built full-stack supply-chain planning applications, including REST APIs, Ember.js interfaces, database migrations, and reporting.',
+  highlights: [
+    'Translated business requirements into technical designs and developed planning workflows with Java, Spring Boot, and Ember.js.',
+    'Designed a historical data migration and archival architecture that improved query performance by 30%. Validated and reconciled migrated data with Python, pandas, and NumPy.',
+    'Tuned SQL queries, stored procedures, views, functions, and indexes in SQL Server and PostgreSQL. Managed database upgrades and migrations with Flyway.',
+    'Built automated report calculation and generation jobs with validation and webhook status updates.',
+    'Reduced report processing and refresh time by 25% by optimizing Tableau, Power BI, and database workloads. Used Redis for caching and Apache Spark for high-volume processing.',
+    'Supported controlled releases with Jenkins and CI/CD, along with user acceptance testing, production troubleshooting, and root-cause analysis.',
+  ],
+  stack: [
+    'Java',
+    'Spring Boot',
+    'Python',
+    'Ember.js',
+    'SQL Server',
+    'PostgreSQL',
+    'Flyway',
+    'Redis',
+    'Apache Spark',
+    'Tableau',
+    'Power BI',
+    'Jenkins',
+  ],
+}
+
+const menteExperience = {
+  company: 'Mente Consultancies',
+  role: 'Software Engineer',
+  location: 'New Delhi',
+  period: 'August 2024 – April 2026',
+  summary:
+    'Built enterprise applications for AML, compliance, learning, and customer experience using Java, Spring Boot, Python (Django), Angular, and React.',
+  highlights: [
+    'Converted functional specifications into technical specifications and high-level and low-level designs. Built REST and SOAP APIs and contributed to architecture and schema design.',
+    'Built name and sanctions screening, customer due diligence (CDD), customer risk profiling, and case management for suspicious transaction and activity reporting.',
+    'Trained, tuned, and evaluated Python matching and re-ranking models with scikit-learn. Built a Spring Boot gRPC integration that combined Python model scores with rule-based matching.',
+    'Reduced batch and delta processing time by 30% using Java ExecutorService for screening datasets of roughly 1–10 million records in UAT and production.',
+    'Reduced matching latency by 35% through Apache Solr tuning and cut CDD computation time by 20% with Redis caching and SQL tuning.',
+    'Implemented event-driven workflows with Apache Kafka and RabbitMQ. Built an AI support chatbot, integrated models for soft-skills training, and connected social-media APIs to AI intent classification and automated replies.',
+    'Coordinated engineering tasks and tracked release schedules. Managed Linux deployments with Nginx and supported UAT, root-cause analysis, and production debugging.',
+  ],
+  stack: [
+    'Java',
+    'Spring Boot',
+    'Python',
+    'Django',
+    'scikit-learn',
+    'gRPC',
+    'Angular',
+    'React',
+    'Apache Solr',
+    'Apache Kafka',
+    'RabbitMQ',
+    'Redis',
+  ],
+}
+
+export const experiences = [scaExperience, menteExperience]
 
 export const journey = [
   {
-    number: '01',
-    period: '2019',
-    type: 'Foundation',
-    title: 'Choosing computer science as a craft',
-    description:
-      'Started a B.Tech in Computer Science and Engineering with a focus on understanding how software, data, and systems work together.',
-    challenge: 'Turn curiosity into a disciplined learning practice.',
-    work: 'Built fundamentals in programming, data structures, algorithms, databases, and operating systems.',
-    learning: 'Strong systems begin with clear mental models, not framework memorization.',
-    signal: 'Learn the system, not only the syntax.',
-    tags: ['Computer science', 'Problem solving', 'Foundations'],
+    period: education.period,
+    type: 'Education',
+    title: education.degree,
+    description: `I earned my degree at ${education.institution} in ${education.location}.`,
+    tags: ['Computer science', 'Engineering'],
   },
   {
-    number: '02',
-    period: '2019 – 2023',
-    type: 'Learning',
-    title: 'Building breadth across the stack',
+    period: menteExperience.period,
+    type: menteExperience.role,
+    title: menteExperience.company,
     description:
-      'Expanded from core Java and SQL into web development, APIs, data modeling, and end-to-end application thinking.',
-    challenge: 'Connect individual technical concepts into complete, usable software.',
-    work: 'Practiced backend, frontend, database, and API development through academic and self-directed projects.',
-    learning: 'Breadth creates context; depth turns that context into dependable engineering.',
-    signal: 'Build enough of the whole system to understand the trade-offs.',
-    tags: ['Java', 'SQL', 'Web development'],
+      'I built compliance and screening workflows, integrated Python matching models with Java services, and developed AI features for learning and customer-experience platforms.',
+    tags: ['AML', 'Apache Solr', 'Python', 'gRPC'],
   },
   {
-    number: '03',
-    period: 'July 2023',
-    type: 'Milestone',
-    title: 'Graduating with an engineering foundation',
+    period: scaExperience.period,
+    type: scaExperience.role,
+    title: scaExperience.company,
     description:
-      'Completed the B.Tech degree and moved from structured learning toward solving production-grade business problems.',
-    challenge: 'Translate academic knowledge into practical engineering judgment.',
-    work: 'Consolidated software design, database, networking, and problem-solving foundations.',
-    learning: 'A degree opens the door; deliberate practice develops professional capability.',
-    signal: 'Foundations become valuable when they are applied.',
-    tags: ['B.Tech CSE', 'AIMT', 'Graduation'],
-  },
-  {
-    number: '04',
-    period: 'Aug 2024',
-    type: 'Experience',
-    title: 'Entering enterprise compliance engineering',
-    description:
-      'Joined Mente Consultancies and began working on AML, screening, customer due diligence, and regulated enterprise workflows.',
-    challenge: 'Model complex regulatory requirements without losing clarity or traceability.',
-    work: 'Built services and interfaces with Java, Spring Boot, Angular, React, and relational databases.',
-    learning: 'In regulated systems, correctness, auditability, and usability must coexist.',
-    signal: 'Domain understanding is an engineering multiplier.',
-    tags: ['AML', 'CDD', 'Microservices'],
-  },
-  {
-    number: '05',
-    period: '2024 – 2025',
-    type: 'Challenge',
-    title: 'Scaling search and record processing',
-    description:
-      'Worked on screening workloads that combined high-volume records, fuzzy matching, search relevance, concurrency, and low-latency expectations.',
-    challenge: 'Process approximately one to ten million records while improving speed and match quality.',
-    work: 'Applied Apache Solr tuning, Redis, Java ExecutorService, batch and delta processing, and AI-assisted re-ranking.',
-    learning: 'Performance problems are architecture, data, and observability problems before they are code problems.',
-    signal: 'Measure the bottleneck before optimizing the path.',
-    tags: ['Apache Solr', 'Concurrency', 'AI/ML'],
-  },
-  {
-    number: '06',
-    period: '2025 – Apr 2026',
-    type: 'Work',
-    title: 'Owning compliance workflows end to end',
-    description:
-      'Expanded into case management, sanctions, CDD, CRP, STR, SAR, event-driven integrations, releases, and production debugging.',
-    challenge: 'Keep multi-step workflows reliable across services, queues, databases, and user-facing screens.',
-    work: 'Implemented Kafka and RabbitMQ flows, tuned CDD calculations, coordinated tasks, and supported Linux deployments and RCA.',
-    learning: 'Operational reliability is part of feature design, not a final deployment step.',
-    signal: 'Ownership continues after the code is merged.',
-    tags: ['Kafka', 'RabbitMQ', 'Production support'],
-  },
-  {
-    number: '07',
-    period: 'May 2026',
-    type: 'Experience',
-    title: 'Moving into supply-chain planning',
-    description:
-      'Joined SCA Technologies as a Senior Software Engineer, bringing performance and workflow experience into enterprise planning systems.',
-    challenge: 'Learn a new domain while contributing across a mature full-stack platform.',
-    work: 'Worked across Java, Spring Boot, Ember.js, SQL Server, PostgreSQL, REST APIs, and reporting systems.',
-    learning: 'The domain changes, but sound boundaries, clear data, and reliable delivery remain constant.',
-    signal: 'Transfer principles, then learn the terrain.',
-    tags: ['Supply chain', 'Full stack', 'Senior engineer'],
-  },
-  {
-    number: '08',
-    period: '2026 – Present',
-    type: 'Impact',
-    title: 'Re-architecting data for long-term scale',
-    description:
-      'Designed historical-data migration and archival flows while improving the query paths used by active planning workloads.',
-    challenge: 'Preserve access to growing historical data without slowing current operational workloads.',
-    work: 'Separated data lifecycles, tuned SQL, added indexes, and managed controlled schema evolution with Flyway.',
-    learning: 'Data lifecycle decisions shape performance, maintainability, and future delivery speed.',
-    signal: 'Treat data growth as an architecture concern.',
-    tags: ['Data architecture', 'SQL tuning', 'Flyway'],
-  },
-  {
-    number: '09',
-    period: '2026 – Present',
-    type: 'Ownership',
-    title: 'Connecting delivery, reporting, and reliability',
-    description:
-      'Built reporting automation and webhook visibility while staying involved in UAT, releases, production support, and root-cause analysis.',
-    challenge: 'Make long-running data work visible, dependable, and easier to operate.',
-    work: 'Automated report jobs, validation, status notifications, and optimized Tableau and Power BI processing.',
-    learning: 'A system is only complete when teams can observe, trust, and operate it.',
-    signal: 'Reliable delivery is part of the architecture.',
-    tags: ['Automation', 'Reporting', 'RCA'],
-  },
-  {
-    number: '10',
-    period: 'Next',
-    type: 'Direction',
-    title: 'Broader systems, deeper impact',
-    description:
-      'Continuing toward larger architecture ownership, stronger product thinking, and systems that create measurable business value.',
-    challenge: 'Balance deeper technical specialization with broader product and business context.',
-    work: 'Continue strengthening system design, architecture communication, mentoring, and end-to-end product ownership.',
-    learning: 'The next level is not more technology; it is better judgment about where technology matters.',
-    signal: 'Stay curious. Build with intent.',
-    tags: ['System design', 'Product thinking', 'Leadership'],
+      'I built supply-chain planning features across the backend, frontend, and reporting layers. I designed a historical data archive and improved reporting through automation and database tuning.',
+    tags: ['Supply-chain planning', 'Data migration', 'Reporting'],
   },
 ]
 
@@ -361,15 +300,20 @@ export const skillGroups = [
   {
     index: '01',
     title: 'Languages',
-    description: 'The core languages used to design, build, query, and integrate systems.',
-    skills: ['Java', 'JavaScript', 'TypeScript', 'SQL', 'C', 'C++'],
+    description: 'Java and Python for backend and data work, with SQL and TypeScript across the stack.',
+    skills: ['Java', 'Python', 'SQL', 'TypeScript', 'JavaScript', 'C', 'C++'],
   },
   {
     index: '02',
     title: 'Backend and APIs',
-    description: 'Production services, security, persistence, and API delivery.',
+    description: 'Java and Python services with REST, SOAP, and gRPC integrations.',
     skills: [
       'Spring Boot',
+      'Django',
+      'FastAPI',
+      'REST APIs',
+      'SOAP',
+      'gRPC',
       'Spring MVC',
       'Spring Security',
       'Spring Data JPA',
@@ -377,13 +321,12 @@ export const skillGroups = [
       'jOOQ',
       'Node.js',
       'Express.js',
-      'REST APIs',
     ],
   },
   {
     index: '03',
     title: 'Frontend',
-    description: 'Modern and legacy enterprise interfaces across multiple frameworks.',
+    description: 'Enterprise application interfaces built with Angular, React, and Ember.js.',
     skills: [
       'React',
       'Angular',
@@ -391,6 +334,8 @@ export const skillGroups = [
       'Ember.js',
       'Redux',
       'NgRx',
+      'PrimeNG',
+      'Angular Material',
       'Tailwind CSS',
       'Material UI',
     ],
@@ -408,6 +353,10 @@ export const skillGroups = [
       'Apache Solr',
       'Flyway',
       'Query tuning',
+      'Full-text and fuzzy search',
+      'Apache Spark',
+      'Tableau',
+      'Power BI',
     ],
   },
   {
@@ -418,10 +367,12 @@ export const skillGroups = [
       'Microservices',
       'System design',
       'Event-driven architecture',
-      'Kafka',
+      'Apache Kafka',
       'RabbitMQ',
-      'Multithreading',
-      'Concurrency',
+      'Java ExecutorService',
+      'Multithreading and concurrency',
+      'Asynchronous processing',
+      'High-level and low-level design',
     ],
   },
   {
@@ -437,19 +388,24 @@ export const skillGroups = [
       'GitLab CI',
       'Linux',
       'Nginx',
+      'Git',
       'Maven',
+      'JUnit',
     ],
   },
   {
     index: '07',
-    title: 'AI, data and reporting',
-    description: 'Connecting operational systems to models, data processing, and insight.',
+    title: 'Applied AI and ML',
+    description: 'Training, tuning, evaluating, and integrating models in enterprise applications.',
     skills: [
-      'AI/ML integration',
-      'AI APIs',
-      'Apache Spark',
-      'Tableau',
-      'Power BI',
+      'scikit-learn',
+      'pandas',
+      'NumPy',
+      'Model training and evaluation',
+      'Model re-ranking',
+      'Prompt engineering',
+      'Intent classification',
+      'AI chatbots',
     ],
   },
 ]

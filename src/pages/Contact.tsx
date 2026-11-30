@@ -21,11 +21,10 @@ export function Contact() {
       <section className="inner-hero inner-hero--contact">
         <div className="shell contact-hero-grid">
           <div>
-            <span className="eyebrow">Start a conversation</span>
-            <h1>Good systems begin with a <em>clear problem.</em></h1>
+            <h1>Contact <em>Deependra Singh</em></h1>
             <p>
-              If you&apos;re hiring for senior software engineering, solving a difficult performance
-              problem, or building a data-heavy enterprise product, I&apos;d be glad to talk.
+              Get in touch about senior software engineering roles involving Java, Python,
+              applied AI/ML, or data-intensive enterprise applications.
             </p>
           </div>
           <div className="contact-orbit" aria-hidden="true">
@@ -40,8 +39,7 @@ export function Contact() {
           <div className="contact-sidebar">
             <div>
               <span className="eyebrow">Direct channels</span>
-              <h2>Reach me where <em>you work best.</em></h2>
-              <p>I&apos;m based in Delhi NCR and open to thoughtful conversations with teams worldwide.</p>
+              <h2>Email and <em>profiles</em></h2>
             </div>
             <div className="contact-links">
               <a href={`mailto:${profile.email}`}>

@@ -31,7 +31,7 @@ function MobileNavigation() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="mobile-nav-overlay" />
-        <Dialog.Content className="mobile-nav-panel">
+        <Dialog.Content className="mobile-nav-panel" aria-describedby={undefined}>
           <Dialog.Title className="sr-only">Portfolio navigation</Dialog.Title>
           <div className="mobile-nav-head">
             <span className="mobile-nav-kicker">Navigate</span>
@@ -81,11 +81,11 @@ export function Layout() {
 
       <header className="site-header">
         <div className="header-inner shell">
-          <Link className="brand" to="/" aria-label="Deependra Singh overview">
+          <Link className="brand" to="/" aria-label={`${profile.name} overview`}>
             <span className="brand-mark">DS</span>
             <span className="brand-copy">
-              <strong>Deependra Singh</strong>
-              <small>Systems · Software · Scale</small>
+              <strong>{profile.name}</strong>
+              <small>{profile.role}</small>
             </span>
           </Link>
 
@@ -126,7 +126,7 @@ export function Layout() {
         <div className="shell footer-grid">
           <div>
             <span className="brand-mark brand-mark--footer">DS</span>
-            <p>Senior Software Engineer building reliable systems for complex domains.</p>
+            <p>{profile.role} · {profile.specialization}</p>
           </div>
           <div className="footer-links">
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
@@ -137,7 +137,7 @@ export function Layout() {
             </a>
             <a href={`mailto:${profile.email}`}>Email</a>
           </div>
-          <p className="footer-meta">© 2026 Deependra Singh</p>
+          <p className="footer-meta">© 2026 {profile.name}</p>
         </div>
       </footer>
     </div>

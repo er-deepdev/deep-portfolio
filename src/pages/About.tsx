@@ -1,7 +1,7 @@
 import { ArrowRight, BrainCircuit, GraduationCap, Target, UsersRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SectionIntro } from '../components/SectionIntro'
-import { focusAreas } from '../data/portfolio'
+import { education, focusAreas } from '../data/portfolio'
 
 const principles = [
   {
@@ -12,7 +12,7 @@ const principles = [
   {
     icon: Target,
     title: 'Measure the outcome',
-    text: 'Performance work should produce evidence: lower latency, faster processing, or simpler operations.',
+    text: 'I look at matching latency, batch processing time, or report refresh time to evaluate performance changes.',
   },
   {
     icon: UsersRound,
@@ -28,11 +28,10 @@ export function About() {
         <div className="shell inner-hero-grid">
           <div>
             <span className="eyebrow">About the engineer</span>
-            <h1>Curious by nature.<br /><em>Practical by design.</em></h1>
+            <h1>About <em>Deependra Singh</em></h1>
             <p>
-              I build software for domains where correctness, scale, and business context matter.
-              My work spans architecture, backend engineering, data, search, user interfaces, and
-              production delivery.
+              I&apos;m a senior software engineer with 2+ years of experience in Java, Spring Boot,
+              and Python. I build backend services and full-stack workflows and integrate AI/ML models into enterprise applications.
             </p>
             <Link className="button button--primary" to="/journey">
               Follow my journey <ArrowRight size={17} />
@@ -58,18 +57,17 @@ export function About() {
           </div>
           <div className="prose-stack">
             <p className="prose-lead">
-              My path began with a Computer Science foundation and a fascination with how software
-              turns rules, data, and people into a working system.
+              I studied computer science and engineering before joining Mente Consultancies,
+              where I worked on AML, compliance, learning, and customer-experience platforms.
             </p>
             <p>
-              That curiosity became practical experience across AML and compliance platforms,
-              high-volume screening, supply-chain planning, reporting, and customer-experience
-              products. Each environment taught me to look beyond a single service or screen and
-              understand the complete operating context.
+              At Mente, I trained Python models for name screening and connected them to Spring Boot services
+              over gRPC. I also built a learning-platform support chatbot and integrated AI for soft-skills training
+              and customer-message intent classification.
             </p>
             <p>
-              Today, I am strongest when a problem crosses boundaries: requirements into design,
-              application logic into data performance, and implementation into dependable releases.
+              At SCA Technologies, I built full-stack supply-chain planning features, designed a historical data
+              archive, and automated reporting workflows.
             </p>
           </div>
         </div>
@@ -121,10 +119,10 @@ export function About() {
           <div className="education-icon"><GraduationCap size={34} strokeWidth={1.4} /></div>
           <div>
             <span className="eyebrow">Education</span>
-            <h2>Bachelor of Technology in Computer Science and Engineering</h2>
-            <p>Accurate Institute of Management and Technology, Greater Noida</p>
+            <h2>{education.degree}</h2>
+            <p>{education.institution}, {education.location}</p>
           </div>
-          <strong>July 2019 – July 2023</strong>
+          <strong>{education.period}</strong>
         </div>
       </section>
     </>

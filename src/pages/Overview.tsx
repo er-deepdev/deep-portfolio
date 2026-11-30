@@ -1,7 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Braces,
+  BrainCircuit,
   Database,
   Download,
   Layers3,
@@ -14,7 +14,7 @@ import { CaseStudyDialog } from '../components/CaseStudyDialog'
 import { SectionIntro } from '../components/SectionIntro'
 import { focusAreas, metrics, profile, projects } from '../data/portfolio'
 
-const focusIcons = [Layers3, Database, Workflow, Braces]
+const focusIcons = [Layers3, Database, BrainCircuit, Workflow]
 const OrbitalSystem = lazy(() =>
   import('../components/OrbitalSystem').then((module) => ({ default: module.OrbitalSystem })),
 )
@@ -30,18 +30,15 @@ export function Overview() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="eyebrow">Build · optimize · scale · impact</span>
             <h1 className="hero-identity">
-              <span>Deependra Singh</span>
-              <strong>Senior Software Engineer</strong>
+              <span>{profile.name}</span>
+              <strong>{profile.role}</strong>
             </h1>
-            <p className="hero-statement">
-              Engineering systems that <em>hold up</em> under pressure.
-            </p>
+            <p className="hero-statement">{profile.specialization}</p>
             <p className="hero-lead">
-              I build scalable enterprise applications across supply chain, fintech, AML,
-              compliance, and customer experience—turning complex business requirements into
-              reliable, high-impact software.
+              I have 2+ years of experience building enterprise applications for supply-chain planning,
+              anti-money laundering, compliance, learning, and customer experience. My work spans backend services,
+              database performance, and AI model integration.
             </p>
             <div className="hero-actions">
               <Link className="button button--primary" to="/projects">
@@ -54,9 +51,10 @@ export function Overview() {
             <div className="hero-stack" aria-label="Core technologies">
               <span>Java</span>
               <span>Spring Boot</span>
+              <span>Python</span>
+              <span>Django</span>
               <span>Microservices</span>
-              <span>SQL</span>
-              <span>React</span>
+              <span>gRPC</span>
             </div>
           </motion.div>
 
@@ -72,8 +70,8 @@ export function Overview() {
             <div className="hero-portrait">
               <span className="hero-portrait__halo" aria-hidden="true" />
               <img
-                src="/deependra-singh-profile.png"
-                alt="Deependra Singh, Senior Software Engineer"
+                src={`${import.meta.env.BASE_URL}deependra-singh-profile.png`}
+                alt={profile.name}
               />
             </div>
             <div className="hero-art-caption">
@@ -86,9 +84,8 @@ export function Overview() {
 
       <section className="metric-band" aria-label="Selected engineering outcomes">
         <div className="shell metric-grid">
-          {metrics.map((metric, index) => (
+          {metrics.map((metric) => (
             <div className="metric" key={metric.label}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
               <strong>{metric.value}</strong>
               <div>
                 <b>{metric.label}</b>
@@ -102,9 +99,9 @@ export function Overview() {
       <section className="section section--light">
         <div className="shell">
           <SectionIntro
-            eyebrow="The engineering brief"
-            title={<>From complex requirements to <em>reliable outcomes</em></>}
-            copy="I work where system design, high-volume data, business rules, and production realities meet. The goal is not novelty; it is software that stays understandable, fast, and useful."
+            eyebrow="Engineering focus"
+            title={<>What I <em>work on</em></>}
+            copy="I take features from functional specifications through implementation, testing, and release."
             align="split"
           />
           <div className="focus-grid">
@@ -129,8 +126,8 @@ export function Overview() {
         <div className="shell">
           <SectionIntro
             eyebrow="Selected case studies"
-            title={<>Real systems. <em>Measured improvements.</em></>}
-            copy="A compact view of the architecture, performance, and workflow problems I have delivered in enterprise environments."
+            title={<>Data, search, and <em>reporting</em></>}
+            copy="How I improved planning queries, screened millions of records, and reduced report processing and refresh time."
             align="split"
           />
           <div className="projects-grid projects-grid--featured">
@@ -154,9 +151,8 @@ export function Overview() {
           </div>
           <div className="closing-copy">
             <p>
-              I can move from requirements and low-level design to APIs, data models, interfaces,
-              deployments, observability, and root-cause analysis. That end-to-end context helps me
-              make technical choices that survive real operating conditions.
+              I translate requirements into technical designs, build APIs and interfaces, and support releases.
+              In production I troubleshoot performance, analyze logs, and investigate root causes.
             </p>
             <Link className="button button--dark" to="/experience">
               See the experience <ArrowRight size={17} />

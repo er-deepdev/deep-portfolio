@@ -1,9 +1,9 @@
-import { ArrowRight, Blocks, CloudCog, Code2, Database, GitBranch, LineChart, ServerCog } from 'lucide-react'
+import { ArrowRight, Blocks, BrainCircuit, CloudCog, Code2, Database, GitBranch, ServerCog } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SectionIntro } from '../components/SectionIntro'
 import { skillGroups } from '../data/portfolio'
 
-const skillIcons = [Code2, ServerCog, Blocks, Database, GitBranch, CloudCog, LineChart]
+const skillIcons = [Code2, ServerCog, Blocks, Database, GitBranch, CloudCog, BrainCircuit]
 
 export function Skills() {
   return (
@@ -11,11 +11,10 @@ export function Skills() {
       <section className="inner-hero inner-hero--skills">
         <div className="shell skills-hero-grid">
           <div>
-            <span className="eyebrow">Technical capabilities</span>
-            <h1>A broad toolkit.<br /><em>One systems mindset.</em></h1>
+            <h1>Technical <em>skills</em></h1>
             <p>
-              Languages, frameworks, databases, messaging, cloud, and reporting tools used to move
-              from design to dependable enterprise delivery.
+              Java and Python backend development, applied AI/ML, high-volume data processing,
+              and full-stack application delivery.
             </p>
           </div>
           <div className="skills-constellation" aria-hidden="true">
@@ -33,10 +32,7 @@ export function Skills() {
       <section className="section section--light section--skills">
         <div className="shell">
           <SectionIntro
-            eyebrow="Skills matrix"
-            title={<>Technology in service of <em>the problem</em></>}
-            copy="Grouped by how the tools contribute to a production system—not by logo count."
-            align="split"
+            title={<>Languages, tools, and <em>practices</em></>}
           />
           <div className="skills-grid">
             {skillGroups.map((group, index) => {

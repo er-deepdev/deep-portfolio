@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { ArrowUpRight, Database, Search, ShieldCheck, Workflow, X } from 'lucide-react'
+import { ArrowUpRight, Bot, Database, MessagesSquare, Search, ShieldCheck, Workflow, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import type { Project } from '../data/portfolio'
 
@@ -8,6 +8,8 @@ const iconMap = {
   search: Search,
   automation: Workflow,
   compliance: ShieldCheck,
+  learning: Bot,
+  'customer-experience': MessagesSquare,
 }
 
 export function CaseStudyDialog({ project }: { project: Project }) {
@@ -17,7 +19,6 @@ export function CaseStudyDialog({ project }: { project: Project }) {
     <Dialog.Root>
       <article className={`project-card project-card--${project.accent}`}>
         <div className="project-card__topline">
-          <span>{project.index}</span>
           <span>{project.category}</span>
         </div>
         <div className="project-visual" aria-hidden="true">
@@ -27,17 +28,19 @@ export function CaseStudyDialog({ project }: { project: Project }) {
         </div>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
-        <div className="project-metric">
-          <strong>{project.metric}</strong>
-          <span>{project.metricLabel}</span>
-        </div>
+        {project.metric && (
+          <div className="project-metric">
+            <strong>{project.metric.value}</strong>
+            <span>{project.metric.label}</span>
+          </div>
+        )}
         <ul className="tag-list" aria-label="Technologies used">
           {project.stack.slice(0, 4).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
         <Dialog.Trigger asChild>
-          <button className="project-open">
+          <button className="project-open" aria-label={`Read case study for ${project.title}`}>
             Read case study <ArrowUpRight size={16} />
           </button>
         </Dialog.Trigger>
@@ -57,14 +60,16 @@ export function CaseStudyDialog({ project }: { project: Project }) {
                 <X size={19} />
               </button>
             </Dialog.Close>
-            <span className="eyebrow">Case study · {project.index}</span>
+            <span className="eyebrow">{project.category}</span>
             <Dialog.Title>{project.title}</Dialog.Title>
             <Dialog.Description>{project.summary}</Dialog.Description>
 
-            <div className="dialog-metric">
-              <strong>{project.metric}</strong>
-              <span>{project.metricLabel}</span>
-            </div>
+            {project.metric && (
+              <div className="dialog-metric">
+                <strong>{project.metric.value}</strong>
+                <span>{project.metric.label}</span>
+              </div>
+            )}
 
             <div className="dialog-story">
               <section>
@@ -86,10 +91,6 @@ export function CaseStudyDialog({ project }: { project: Project }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-
-            <p className="dialog-note">
-              This case study summarizes delivered enterprise work without exposing client-confidential code or data.
-            </p>
           </motion.div>
         </Dialog.Content>
       </Dialog.Portal>

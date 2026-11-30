@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 type SectionIntroProps = {
-  eyebrow: string
+  eyebrow?: string
   title: ReactNode
   copy?: string
   align?: 'left' | 'split'
@@ -11,7 +11,7 @@ export function SectionIntro({ eyebrow, title, copy, align = 'left' }: SectionIn
   return (
     <header className={`section-intro section-intro--${align}`}>
       <div>
-        <span className="eyebrow">{eyebrow}</span>
+        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
         <h2>{title}</h2>
       </div>
       {copy ? <p>{copy}</p> : null}

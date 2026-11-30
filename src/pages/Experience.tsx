@@ -9,19 +9,18 @@ export function Experience() {
       <section className="inner-hero inner-hero--experience">
         <div className="shell experience-hero-grid">
           <div>
-            <span className="eyebrow">Professional experience</span>
-            <h1>Complex domains.<br /><em>Clear engineering.</em></h1>
+            <h1>Professional <em>experience</em></h1>
             <p>
-              Experience across supply-chain planning, AML, compliance, AI integration, and
-              customer-experience platforms—backed by measurable improvements in speed and scale.
+              Full-stack supply-chain planning at SCA Technologies and compliance, learning,
+              and customer-experience platforms at Mente Consultancies.
             </p>
           </div>
           <div className="experience-signal">
-            <span><BriefcaseBusiness size={21} /> 2 enterprise roles</span>
-            <strong>Back end</strong>
-            <strong>Data</strong>
-            <strong>Front end</strong>
-            <strong>Delivery</strong>
+            <span><BriefcaseBusiness size={21} /> 2+ years of experience</span>
+            <strong>Java and Python</strong>
+            <strong>Applied AI/ML</strong>
+            <strong>Data and search</strong>
+            <strong>Full-stack delivery</strong>
           </div>
         </div>
       </section>
@@ -58,7 +57,6 @@ export function Experience() {
                     <div>
                       <div className="experience-company-line">
                         <h2>{experience.company}</h2>
-                        {experience.current ? <span className="current-pill">Current</span> : null}
                       </div>
                       <h3>{experience.role}</h3>
                     </div>
