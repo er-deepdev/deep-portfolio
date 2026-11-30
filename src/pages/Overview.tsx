@@ -36,8 +36,8 @@ export function Overview() {
             </h1>
             <p className="hero-statement">{profile.specialization}</p>
             <p className="hero-lead">
-              I have 2+ years of experience building enterprise applications for supply-chain planning,
-              anti-money laundering, compliance, learning, and customer experience. My work spans backend services,
+              I design, build, and optimize enterprise applications for supply-chain planning, anti-money
+              laundering, compliance, learning, and customer experience. My work spans backend services,
               database performance, and AI model integration.
             </p>
             <div className="hero-actions">

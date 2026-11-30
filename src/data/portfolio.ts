@@ -20,7 +20,7 @@ export type Project = {
 export const profile = {
   name: 'Deependra Singh',
   role: 'Senior Software Engineer',
-  specialization: 'Java, Python, and applied AI/ML',
+  specialization: 'Java, Python, and AI/ML',
   location: 'Delhi NCR, India',
   email: 'dschinku@gmail.com',
   phone: '+91 9667309540',
@@ -62,6 +62,11 @@ const measuredOutcomes = {
     label: 'records per screening dataset',
     detail: 'Approximate scale for batch and delta workflows in UAT and production.',
   },
+  batchProcessing: {
+    value: '30%',
+    label: 'less batch and delta processing time',
+    detail: 'Using multithreaded screening workflows built with Java ExecutorService.',
+  },
   reporting: {
     value: '25%',
     label: 'less report processing and refresh time',
@@ -96,7 +101,7 @@ export const focusAreas = [
   },
   {
     number: '03',
-    title: 'Applied AI/ML',
+    title: 'AI/ML',
     description:
       'Train and evaluate Python matching models and integrate AI into screening, learning, and customer support workflows.',
   },
@@ -270,29 +275,87 @@ const menteExperience = {
 
 export const experiences = [scaExperience, menteExperience]
 
-export const journey = [
+type JourneyStage = {
+  id: 'education' | 'mente' | 'sca'
+  navLabel: string
+  period: string
+  location: string
+  title: string
+  subtitle: string
+  summary: string
+  milestones?: { title: string; description: string }[]
+  outcomes?: Metric[]
+}
+
+export const journey: JourneyStage[] = [
   {
+    id: 'education',
+    navLabel: 'Education',
     period: education.period,
-    type: 'Education',
+    location: education.location,
     title: education.degree,
-    description: `I earned my degree at ${education.institution} in ${education.location}.`,
-    tags: ['Computer science', 'Engineering'],
+    subtitle: education.institution,
+    summary: 'My degree laid the groundwork for designing software, working with data, and understanding how systems behave as workloads grow.',
   },
   {
+    id: 'mente',
+    navLabel: menteExperience.company,
     period: menteExperience.period,
-    type: menteExperience.role,
+    location: menteExperience.location,
     title: menteExperience.company,
-    description:
-      'I built compliance and screening workflows, integrated Python matching models with Java services, and developed AI features for learning and customer-experience platforms.',
-    tags: ['AML', 'Apache Solr', 'Python', 'gRPC'],
+    subtitle: menteExperience.role,
+    summary: 'I designed and built software for anti-money laundering (AML), compliance, learning, and customer-experience platforms.',
+    milestones: [
+      {
+        title: 'Translate requirements into designs',
+        description: 'I turned functional specifications into technical specifications and high-level and low-level designs. I also contributed to API and database schema design.',
+      },
+      {
+        title: 'Build compliance workflows',
+        description: 'I developed name and sanctions screening, customer due diligence, customer risk profiling, and case management for suspicious transaction and activity reporting.',
+      },
+      {
+        title: 'Scale name screening',
+        description: 'I tuned Apache Solr, trained and evaluated Python re-ranking and matching models, and connected them to Spring Boot over gRPC. I used Java ExecutorService to parallelize batch and delta screening.',
+      },
+      {
+        title: 'Integrate AI/ML into products',
+        description: 'I built a chatbot for a learning platform, integrated models for soft-skills training, and connected social-media APIs to intent classification and automated replies.',
+      },
+      {
+        title: 'Support releases and production',
+        description: 'I implemented event-driven workflows with Apache Kafka and RabbitMQ, coordinated engineering tasks, and managed Linux deployments with Nginx.',
+      },
+    ],
+    outcomes: [measuredOutcomes.matching, measuredOutcomes.screening, measuredOutcomes.batchProcessing, measuredOutcomes.dueDiligence],
   },
   {
+    id: 'sca',
+    navLabel: scaExperience.company,
     period: scaExperience.period,
-    type: scaExperience.role,
+    location: scaExperience.location,
     title: scaExperience.company,
-    description:
-      'I built supply-chain planning features across the backend, frontend, and reporting layers. I designed a historical data archive and improved reporting through automation and database tuning.',
-    tags: ['Supply-chain planning', 'Data migration', 'Reporting'],
+    subtitle: scaExperience.role,
+    summary: 'I built full-stack supply-chain planning features and improved the database and reporting workflows that supported them.',
+    milestones: [
+      {
+        title: 'Build planning features',
+        description: 'I translated business requirements into technical designs and developed REST APIs and Ember.js interfaces with Java and Spring Boot.',
+      },
+      {
+        title: 'Separate active and historical data',
+        description: 'I designed the archival architecture, managed database changes with Flyway, and used Python, pandas, and NumPy to validate and reconcile migrated data.',
+      },
+      {
+        title: 'Automate and optimize reporting',
+        description: 'I built report calculation and generation jobs with validation and webhook status updates. I optimized Tableau, Power BI, and their underlying database workloads.',
+      },
+      {
+        title: 'Support releases and troubleshoot performance',
+        description: 'I supported controlled releases with Jenkins and CI/CD, user acceptance testing, and root-cause analysis for production issues.',
+      },
+    ],
+    outcomes: [measuredOutcomes.archival, measuredOutcomes.reporting],
   },
 ]
 
@@ -395,7 +458,7 @@ export const skillGroups = [
   },
   {
     index: '07',
-    title: 'Applied AI and ML',
+    title: 'AI/ML',
     description: 'Training, tuning, evaluating, and integrating models in enterprise applications.',
     skills: [
       'scikit-learn',

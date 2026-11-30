@@ -1,73 +1,129 @@
-import { ArrowRight, Flag, Mountain, Route } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowDownRight, ArrowRight, BriefcaseBusiness, Factory, GraduationCap, MapPin } from 'lucide-react'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { SectionIntro } from '../components/SectionIntro'
 import { journey } from '../data/portfolio'
+import './Journey.css'
+
+const stageIcons = {
+  education: GraduationCap,
+  mente: BriefcaseBusiness,
+  sca: Factory,
+}
 
 export function Journey() {
+  const { hash, key } = useLocation()
+
+  useEffect(() => {
+    if (!hash.startsWith('#journey-')) return
+    const stage = document.getElementById(hash.slice(1))
+    if (!stage) return
+
+    const frame = window.requestAnimationFrame(() => {
+      stage.focus({ preventScroll: true })
+      stage.scrollIntoView({ block: 'start' })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [hash, key])
+
   return (
     <>
       <section className="inner-hero inner-hero--journey">
         <div className="shell journey-hero-grid">
           <div>
-            <h1>My <em>engineering journey</em></h1>
+            <h1>My engineering <em>journey</em></h1>
             <p>
-              From studying computer science in Greater Noida to building compliance and learning
-              platforms in New Delhi and supply-chain planning software in Gurugram.
+              I studied computer science in Greater Noida, then worked on compliance and learning platforms
+              in New Delhi and supply-chain planning software in Gurugram.
             </p>
           </div>
-          <div className="route-map" aria-hidden="true">
-            <span className="route-map__path" />
-            <div className="route-stop route-stop--one"><span>Study</span></div>
-            <div className="route-stop route-stop--two"><span>Compliance</span></div>
-            <div className="route-stop route-stop--three"><span>Applied AI</span></div>
-            <div className="route-stop route-stop--four"><Flag size={18} /><span>Supply chain</span></div>
-            <Mountain className="route-mountain" size={180} strokeWidth={0.6} />
-          </div>
+          <nav className="journey-stage-nav" aria-labelledby="journey-nav-heading">
+            <h2 id="journey-nav-heading">Explore the timeline</h2>
+            <ol role="list">
+              {journey.map((stage) => {
+                const Icon = stageIcons[stage.id]
+                const target = `#journey-${stage.id}`
+                return (
+                  <li key={stage.id}>
+                    <Link to={{ hash: target }} aria-current={hash === target ? 'location' : undefined}>
+                      <Icon size={21} aria-hidden="true" />
+                      <span><strong>{stage.navLabel}</strong><small>{stage.period}</small></span>
+                      <ArrowDownRight size={18} aria-hidden="true" />
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          </nav>
         </div>
       </section>
 
       <section className="section section--light">
         <div className="shell">
-          <SectionIntro
-            eyebrow="Career timeline"
-            title={<>Education and <em>work</em></>}
-          />
+          <SectionIntro title={<>Education and <em>work</em></>} />
+          <ol className="journey-timeline" role="list">
+            {journey.map((stage) => {
+              const Icon = stageIcons[stage.id]
+              const stageId = `journey-${stage.id}`
+              const titleId = `${stageId}-title`
 
-          <div className="journey-list">
-            {journey.map((item, index) => (
-              <article className="journey-item" key={item.title}>
-                <div className="journey-rail" aria-hidden="true">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  {index < journey.length - 1 ? <i /> : null}
-                </div>
-                <div className="journey-period">{item.period}</div>
-                <div className="journey-content">
-                  <div className="journey-content__heading">
-                    <h3>{item.title}</h3>
-                    <span>{item.type}</span>
-                  </div>
-                  <p>{item.description}</p>
-                  <div className="journey-tags">
-                    {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+              return (
+                <li key={stage.id}>
+                  <div className="journey-timeline__mark" aria-hidden="true"><Icon size={22} /></div>
+                  <article className="journey-stage" id={stageId} tabIndex={-1} aria-labelledby={titleId}>
+                    <header className="journey-stage__header">
+                      <div>
+                        <p className="journey-stage__subtitle">{stage.subtitle}</p>
+                        <h3 id={titleId}>{stage.title}</h3>
+                      </div>
+                      <div className="journey-stage__meta">
+                        <strong>{stage.period}</strong>
+                        <span><MapPin size={15} aria-hidden="true" /> {stage.location}</span>
+                      </div>
+                    </header>
+                    <p className="journey-stage__summary">{stage.summary}</p>
+                    {stage.milestones && (
+                      <ul className="journey-milestones" role="list">
+                        {stage.milestones.map((milestone) => (
+                          <li key={milestone.title}>
+                            <h4>{milestone.title}</h4>
+                            <p>{milestone.description}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {stage.outcomes && (
+                      <section className="journey-outcomes" aria-label={`Measured outcomes at ${stage.title}`}>
+                        <h4>Measured outcomes</h4>
+                        <ul role="list">
+                          {stage.outcomes.map((outcome) => (
+                            <li key={outcome.label}>
+                              <strong>{outcome.value}</strong>
+                              <span>{outcome.label}</span>
+                              <small>{outcome.detail}</small>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+                  </article>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </section>
 
       <section className="section section--ink">
-        <div className="shell journey-next">
-          <div className="journey-next__icon"><Route size={34} strokeWidth={1.3} /></div>
+        <div className="shell journey-case-link">
           <div>
-            <h2>See the <em>case studies</em></h2>
+            <h2>Explore the <em>case studies</em></h2>
+            <p>See how I approached the data, screening, and workflow problems behind these roles.</p>
           </div>
-          <div>
-            <Link className="button button--primary" to="/projects">
-              Explore the work <ArrowRight size={17} />
-            </Link>
-          </div>
+          <Link className="button button--primary" to="/projects">
+            View case studies <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </>

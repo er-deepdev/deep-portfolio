@@ -13,7 +13,7 @@ export function Skills() {
           <div>
             <h1>Technical <em>skills</em></h1>
             <p>
-              Java and Python backend development, applied AI/ML, high-volume data processing,
+              Java and Python backend development, AI/ML, high-volume data processing,
               and full-stack application delivery.
             </p>
           </div>

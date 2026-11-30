@@ -11,14 +11,14 @@ export function Experience() {
           <div>
             <h1>Professional <em>experience</em></h1>
             <p>
-              Full-stack supply-chain planning at SCA Technologies and compliance, learning,
-              and customer-experience platforms at Mente Consultancies.
+              I designed, built, and optimized supply-chain planning applications at SCA Technologies
+              and compliance, learning, and customer-experience platforms at Mente Consultancies.
             </p>
           </div>
           <div className="experience-signal">
-            <span><BriefcaseBusiness size={21} /> 2+ years of experience</span>
+            <span><BriefcaseBusiness size={21} /> Enterprise software engineering</span>
             <strong>Java and Python</strong>
-            <strong>Applied AI/ML</strong>
+            <strong>AI/ML</strong>
             <strong>Data and search</strong>
             <strong>Full-stack delivery</strong>
           </div>

@@ -24,7 +24,7 @@ export function Contact() {
             <h1>Contact <em>Deependra Singh</em></h1>
             <p>
               Get in touch about senior software engineering roles involving Java, Python,
-              applied AI/ML, or data-intensive enterprise applications.
+              AI/ML, or data-intensive enterprise applications.
             </p>
           </div>
           <div className="contact-orbit" aria-hidden="true">

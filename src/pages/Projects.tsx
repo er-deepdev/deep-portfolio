@@ -19,7 +19,7 @@ export function Projects() {
             <h1>Enterprise <em>case studies</em></h1>
             <p>
               Selected projects in data migration, reporting, AML screening, customer due diligence,
-              and applied AI for learning and customer experience.
+              and AI/ML for learning and customer experience.
             </p>
             <Link className="button button--primary" to="/contact">
               Discuss a similar challenge <ArrowRight size={17} />

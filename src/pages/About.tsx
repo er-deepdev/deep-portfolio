@@ -30,8 +30,8 @@ export function About() {
             <span className="eyebrow">About the engineer</span>
             <h1>About <em>Deependra Singh</em></h1>
             <p>
-              I&apos;m a senior software engineer with 2+ years of experience in Java, Spring Boot,
-              and Python. I build backend services and full-stack workflows and integrate AI/ML models into enterprise applications.
+              I design and build backend services and full-stack workflows with Java, Spring Boot, and Python.
+              I optimize data processing and integrate AI/ML models into enterprise applications.
             </p>
             <Link className="button button--primary" to="/journey">
               Follow my journey <ArrowRight size={17} />

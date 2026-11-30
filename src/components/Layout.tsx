@@ -75,7 +75,14 @@ export function Layout() {
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main-content')?.focus()
+        }}
+      >
         Skip to content
       </a>
 
@@ -112,6 +119,7 @@ export function Layout() {
       <AnimatePresence mode="wait">
         <motion.main
           id="main-content"
+          tabIndex={-1}
           key={location.pathname}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
